@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hành Trình Nghệ An — Hà Tĩnh · 17–19/9</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0A2A4A;
+    --navy-deep:#071C33;
+    --blue:#0083C7;
+    --green:#00B050;
+    --paper:#F3F7FA;
+    --ink:#0A2A4A;
+    --muted:#5C7690;
+    --line: rgba(255,255,255,0.12);
+    --nav-w: 264px;
+    --font-display: 'Sora', system-ui, -apple-system, sans-serif;
+    --font-body: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  html, body{ height:100%; }
+
+  body{
+    background: var(--navy-deep);
+    color:#fff;
+    font-family: var(--font-body);
+    -webkit-font-smoothing:antialiased;
+    overflow:hidden;
+  }
+
+  /* ============ LEFT NAV ============ */
+  .side-nav{
+    position:fixed;
+    top:0; left:0; bottom:0;
+    width: var(--nav-w);
+    background: var(--navy-deep);
+    border-right: 1px solid rgba(255,255,255,0.08);
+    z-index:50;
+    display:flex;
+    flex-direction:column;
+    padding: clamp(20px,3vh,32px) 20px;
+  }
+  .side-nav .brand{
+    font-family:var(--font-display);
+    font-weight:700;
+    font-size:13px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:#7FD0FF;
+    margin-bottom: clamp(24px,4vh,44px);
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .side-nav .brand::before{
+    content:"";
+    width:10px;height:10px;
+    border-radius:3px;
+    background: linear-gradient(135deg, var(--blue), var(--green));
+    display:inline-block;
+  }
+
+  .nav-list{
+    list-style:none;
+    display:flex;
+    flex-direction:column;
+    gap:4px;
+  }
+  .nav-list button{
+    all:unset;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding: 11px 12px;
+    border-radius:10px;
+    color:#7FA8C4;
+    font-size:13.5px;
+    font-weight:500;
+    transition: all 0.25s ease;
+    position:relative;
+  }
+  .nav-list button .idx{
+    font-family:var(--font-display);
+    font-size:11px;
+    font-weight:700;
+    color:#3E6485;
+    width:20px;
+    transition: color 0.25s ease;
+  }
+  .nav-list button:hover{ background: rgba(255,255,255,0.05); color:#EAF3F9; }
+  .nav-list button.active{
+    background: rgba(0,131,199,0.16);
+    color:#fff;
+  }
+  .nav-list button.active .idx{ color: var(--green); }
+  .nav-list button.active::before{
+    content:"";
+    position:absolute; left:-20px; top:50%; transform:translateY(-50%);
+    width:3px; height:60%;
+    background: var(--green);
+    border-radius:3px;
+  }
+
+  .side-nav .foot{
+    margin-top:auto;
+    font-size:11px;
+    color:#3E6485;
+    line-height:1.6;
+  }
+
+  /* ============ SCROLL CONTAINER ============ */
+  .deck{
+    margin-left: var(--nav-w);
+    height:100dvh;
+    overflow-y:scroll;
+    scroll-snap-type: y mandatory;
+    scroll-behavior:smooth;
+  }
+  .deck::-webkit-scrollbar{ display:none; }
+
+  section.slide{
+    position:relative;
+    min-height:100dvh;
+    width:100%;
+    scroll-snap-align:start;
+    scroll-snap-stop:always;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    padding: clamp(28px,5vw,72px);
+    overflow:hidden;
+  }
+
+  /* ambient orbs */
+  .orb{
+    position:absolute;
+    border-radius:50%;
+    filter: blur(70px);
+    opacity:0.32;
+    pointer-events:none;
+    z-index:0;
+    animation: drift 20s ease-in-out infinite;
+  }
+  @keyframes drift{ 0%,100%{ transform:translate(0,0) scale(1);} 50%{ transform:translate(3%,4%) scale(1.08);} }
+  @media (prefers-reduced-motion: reduce){ .orb{ animation:none; } html{ scroll-behavior:auto; } }
+
+  /* reveal on scroll */
+  .reveal{ opacity:0; transform:translateY(26px); transition:opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.in-view{ opacity:1; transform:none; }
+  .r1{ transition-delay:0.05s; } .r2{ transition-delay:0.15s; } .r3{ transition-delay:0.25s; } .r4{ transition-delay:0.35s; }
+
+  /* ============ SLIDE 1 — COVER ============ */
+  #s0{
+    background:
+      radial-gradient(120% 90% at 15% 0%, rgba(0,131,199,0.22), transparent 60%),
+      linear-gradient(180deg, var(--navy-deep) 0%, var(--navy) 60%, #0C3358 100%);
+  }
+  #s0 .orb-a{ width:36vw; height:36vw; background:var(--blue); top:-10%; left:10%; }
+  #s0 .orb-b{ width:26vw; height:26vw; background:var(--green); bottom:0%; right:5%; opacity:0.22; }
+
+  .eyebrow{
+    font-family:var(--font-display);
+    font-size:clamp(11px,1vw,13px);
+    letter-spacing:0.26em;
+    text-transform:uppercase;
+    color:#7FD0FF;
+    font-weight:600;
+    display:flex; align-items:center; gap:12px;
+    position:relative; z-index:1;
+  }
+  .eyebrow::before{ content:""; width:28px; height:2px; background:var(--green); }
+
+  #s0 h1{
+    font-family:var(--font-display);
+    font-weight:800;
+    font-size:clamp(34px,5.6vw,74px);
+    line-height:1.06;
+    margin-top:20px;
+    max-width:18ch;
+    position:relative; z-index:1;
+  }
+  #s0 h1 span{
+    background: linear-gradient(92deg,#7FD0FF 0%, #6EE7A8 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  #s0 p.lede{
+    margin-top:clamp(16px,2vw,24px);
+    max-width:52ch;
+    font-size:clamp(14px,1.15vw,17px);
+    line-height:1.65;
+    color:#B9D2E4;
+    font-weight:300;
+    position:relative; z-index:1;
+  }
+  .meta-row{
+    margin-top:clamp(30px,4vw,48px);
+    display:flex; gap:clamp(20px,3.5vw,48px); flex-wrap:wrap;
+    position:relative; z-index:1;
+  }
+  .meta-row .stat b{
+    display:block; font-family:var(--font-display); font-weight:700;
+    font-size:clamp(20px,2.2vw,28px); color:#fff;
+  }
+  .meta-row .stat span{ font-size:11.5px; letter-spacing:0.07em; text-transform:uppercase; color:#7FA8C4; }
+
+  .flight-strip{
+    margin-top:clamp(28px,4vw,44px);
+    display:flex; align-items:center; gap:18px;
+    padding:16px 20px; border-radius:14px;
+    background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1);
+    max-width:min(560px,90%);
+    position:relative; z-index:1;
+  }
+  .flight-strip .pt{ text-align:center; }
+  .flight-strip .pt b{ display:block; font-family:var(--font-display); font-size:clamp(16px,1.6vw,20px); color:#fff; }
+  .flight-strip .pt span{ font-size:10.5px; color:#7FA8C4; text-transform:uppercase; letter-spacing:0.05em; }
+  .flight-strip .arrow{ flex:1; height:2px; background:linear-gradient(90deg,var(--blue),var(--green)); position:relative; }
+  .flight-strip .arrow::after{ content:"✈"; position:absolute; right:-4px; top:-9px; font-size:16px; color:#6EE7A8; }
+
+  /* ============ DAY SLIDES (common) ============ */
+  .day-slide{ background: linear-gradient(180deg, var(--navy-deep), var(--navy)); }
+  .day-slide .orb{ opacity:0.22; }
+
+  .slide-head{ position:relative; z-index:1; margin-bottom:clamp(24px,3.6vw,40px); max-width:1100px; }
+  .slide-head .tag{
+    font-family:var(--font-display); font-weight:700; font-size:11.5px;
+    letter-spacing:0.22em; text-transform:uppercase; color:#7FD0FF;
+  }
+  .slide-head h2{
+    font-family:var(--font-display); font-weight:700;
+    font-size:clamp(24px,3.2vw,42px); margin-top:8px; color:#fff; letter-spacing:-0.01em;
+  }
+  .slide-head p{ margin-top:10px; color:#9DBBD4; font-size:clamp(13px,1vw,15.5px); max-width:60ch; line-height:1.6; }
+
+  .timeline{
+    position:relative; z-index:1;
+    max-width:1100px;
+    display:flex; flex-direction:column; gap:0;
+    max-height: 62dvh;
+    overflow-y:auto;
+    overscroll-behavior:contain;
+    padding-right:8px;
+  }
+  .timeline::-webkit-scrollbar{ width:5px; }
+  .timeline::-webkit-scrollbar-thumb{ background:rgba(255,255,255,0.15); border-radius:4px; }
+
+  .t-row{
+    display:grid;
+    grid-template-columns: clamp(76px,9vw,108px) 20px 1fr;
+    gap: 4px 0;
+    padding: clamp(10px,1.6vh,14px) 0;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+  }
+  .t-row:last-child{ border-bottom:none; }
+  .t-time{
+    font-family:var(--font-display); font-weight:700;
+    font-size:clamp(12.5px,1vw,14.5px);
+    color:#6EE7A8;
+    padding-top:2px;
+  }
+  .t-dot-col{ display:flex; justify-content:center; }
+  .t-dot{ width:9px; height:9px; border-radius:50%; background:var(--blue); margin-top:6px; box-shadow:0 0 0 4px rgba(0,131,199,0.18); }
+  .t-row:nth-child(odd) .t-dot{ background:var(--green); box-shadow:0 0 0 4px rgba(0,176,80,0.18); }
+  .t-body b{
+    display:block; font-family:var(--font-display); font-weight:600;
+    font-size:clamp(13.5px,1.05vw,16px); color:#fff; margin-bottom:2px;
+  }
+  .t-body p{ font-size:clamp(12px,0.92vw,13.8px); color:#9DBBD4; line-height:1.5; }
+
+  .day-badge{
+    position:absolute; top:clamp(28px,5vw,72px); right:clamp(28px,5vw,72px);
+    z-index:1;
+    font-family:var(--font-display); font-weight:800;
+    font-size:clamp(60px,9vw,140px);
+    color:rgba(255,255,255,0.05);
+    line-height:1;
+    user-select:none;
+  }
+
+  /* ============ SUMMARY SLIDE ============ */
+  #s4{ background: linear-gradient(180deg, var(--navy) 0%, var(--navy-deep) 100%); }
+  .sum-grid{
+    position:relative; z-index:1;
+    display:grid; grid-template-columns:repeat(3,1fr); gap:14px;
+    max-width:1100px;
+    margin-top:clamp(20px,3vw,32px);
+  }
+  @media (max-width:900px){ .sum-grid{ grid-template-columns:1fr; } }
+  .sum-card{
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.1);
+    border-radius:16px;
+    padding:clamp(16px,2vw,22px);
+  }
+  .sum-card .d{ font-family:var(--font-display); font-weight:700; font-size:11px; color:var(--green); letter-spacing:0.1em; text-transform:uppercase; }
+  .sum-card h4{ font-family:var(--font-display); font-weight:700; font-size:clamp(15px,1.4vw,18px); color:#fff; margin:8px 0 10px; }
+  .sum-card ul{ list-style:none; display:flex; flex-direction:column; gap:6px; }
+  .sum-card li{ font-size:clamp(12px,0.95vw,13.5px); color:#B9D2E4; padding-left:14px; position:relative; line-height:1.5; }
+  .sum-card li::before{ content:"—"; position:absolute; left:0; color:var(--blue); }
+
+  .logistics{
+    position:relative; z-index:1;
+    margin-top:clamp(28px,4vw,40px);
+    display:flex; gap:clamp(16px,3vw,28px); flex-wrap:wrap;
+    max-width:1100px;
+  }
+  .logi-item{
+    flex:1; min-width:220px;
+    background:rgba(255,255,255,0.04);
+    border-left:3px solid var(--blue);
+    border-radius:10px;
+    padding:14px 18px;
+  }
+  .logi-item:nth-child(2){ border-left-color:var(--green); }
+  .logi-item .k{ font-size:10.5px; letter-spacing:0.08em; text-transform:uppercase; color:#7FA8C4; }
+  .logi-item .v{ font-family:var(--font-display); font-weight:600; font-size:clamp(13.5px,1.1vw,15.5px); color:#fff; margin-top:4px; }
+
+  /* mobile: hide side nav, show top bar */
+  @media (max-width:760px){
+    :root{ --nav-w:0px; }
+    .side-nav{ display:none; }
+    .deck{ margin-left:0; }
+    .day-badge{ display:none; }
+  }
+</style>
+</head>
+<body>
+
+  <nav class="side-nav">
+    <div class="brand">Hành trình 17–19/9</div>
+    <ul class="nav-list" id="navList">
+      <li><button data-target="s0"><span class="idx">01</span>Mở đầu</button></li>
+      <li><button data-target="s1"><span class="idx">02</span>Ngày 1 · Cửa Lò</button></li>
+      <li><button data-target="s2"><span class="idx">03</span>Ngày 2 · Hà Tĩnh</button></li>
+      <li><button data-target="s3"><span class="idx">04</span>Ngày 3 · Nam Đàn</button></li>
+      <li><button data-target="s4"><span class="idx">05</span>Tổng kết</button></li>
+    </ul>
+    <div class="foot">Nghệ An – Hà Tĩnh<br>3 ngày 2 đêm</div>
+  </nav>
+
+  <div class="deck" id="deck">
+
+    <!-- SLIDE 0 — COVER -->
+    <section class="slide" id="s0">
+      <div class="orb orb-a"></div>
+      <div class="orb orb-b"></div>
+      <div class="eyebrow reveal in-view">Lịch trình chi tiết · 17 – 19/9</div>
+      <h1 class="reveal in-view r1">Hành trình<br><span>Nghệ An — Hà Tĩnh</span></h1>
+      <p class="lede reveal in-view r2">3 ngày 2 đêm khám phá quê hương Chủ tịch Hồ Chí Minh, Đại thi hào Nguyễn Du, Ngã ba Đồng Lộc và hồ Kẻ Gỗ — khởi hành từ sân bay Vinh và trở về ngay tại sân bay Vinh.</p>
+      <div class="meta-row reveal in-view r3">
+        <div class="stat"><b>3</b><span>Ngày hành trình</span></div>
+        <div class="stat"><b>2</b><span>Đêm nghỉ</span></div>
+        <div class="stat"><b>5+</b><span>Điểm tham quan</span></div>
+        <div class="stat"><b>2</b><span>Khách sạn</span></div>
+      </div>
+      <div class="flight-strip reveal in-view r4">
+        <div class="pt"><b>10:00</b><span>Hạ cánh · 17/9</span></div>
+        <div class="arrow"></div>
+        <div class="pt"><b>16:20</b><span>Khởi hành · 19/9</span></div>
+      </div>
+    </section>
+
+    <!-- SLIDE 1 — DAY 1 -->
+    <section class="slide day-slide" id="s1">
+      <div class="orb orb-a" style="width:30vw;height:30vw;background:var(--blue);top:5%;right:-6%;"></div>
+      <span class="day-badge">01</span>
+      <div class="slide-head reveal">
+        <div class="tag">Ngày 1 · 17/9 · Thứ Năm</div>
+        <h2>Hạ cánh Vinh — Biển Cửa Lò</h2>
+        <p>Khởi động hành trình bằng buổi chiều thư giãn bên biển, hoàng hôn Cửa Lò và tiệc giao lưu ấm cúng cùng gia đình anh Đức.</p>
+      </div>
+      <div class="timeline reveal">
+        <div class="t-row">
+          <div class="t-time">10:00</div><div class="t-dot-col"><div class="t-dot"></div></div>
+          <div class="t-body"><b>Sân bay Vinh</b><p>Hạ cánh tại sân bay Vinh, bắt đầu hành trình khám phá Nghệ An – Hà Tĩnh.</p></div>
+        </div>
+        <div class="t-row">
+          <div class="t-time">10:20–10:50</div><div class="t-dot-col"><div class="t-dot"></div></div>
+          <div class="t-body"><b>Mường Thanh Grand Cửa Lò</b><p>Di chuyển về khách sạn, nhận phòng.</p></div>
+        </div>
+        <div class="t-row">
+          <div class="t-time">11:30–12:30</div><div class="t-dot-col"><div class="t-dot"></div></div>
+          <div class="t-body"><b>Cửa Lò</b><p>Ăn trưa với đặc sản Nghệ An và hải sản địa phương.</p></div>
+        </div>
+        <div class="t-row">
+          <div class="t-time">12:30–15:00</div><div class="t-dot-col"><div class="t-dot"></div></div>
+          <div class="t-body"><b>Mường Thanh Grand Cửa Lò</b><p>Nghỉ ngơi sau chuyến bay.</p></div>
+        </div>
+        <div class="t-row">
+          <div class="t-time">15:00–18:00</div><div class="t-dot-col"><div class="t-dot"></div></div>
+          <div class="t-body"><b>Bãi biển Cửa Lò</b><p>Tắm biển, dạo biển, ngắm hoàng hôn và tận hưởng không khí biển.</p></div>
+        </div>
+        <div class="t-row">
+          <div class="t-time">18:30–21:00</div><div class="t-dot-col"><div class="t-dot"></div></div>
+          <div class="t-body"><b>Nhà Đức – Cửa Lò</b><p>Tham dự tiệc giao lưu, gặp gỡ gia đình anh Đức, thưởng thức các món ăn địa phương và giao lưu thân mật.</p></div>
+        </div>
+        <div class="t-row">
+          <div class="t-time">21:00</div><div class="t-dot-col"><div class="t-dot"></div></div>
+          <div class="t-body"><b>Mường Thanh Grand Cửa Lò</b><p>Nghỉ đêm tại khách sạn.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2 — DAY 2 -->
+    <section class="slide day-slide" id="s2">
+      <div class="orb orb-a" style="width:28vw;height:28vw;background:var(--green);bottom:0%;left:-6%;"></div>
+      <span class="day-badge">02</span>
+      <div class="slide-head reveal">
+        <div class="tag">Ngày 2 · 18/9 · Thứ Sáu</div>
+        <h2>Về nguồn — Nguyễn Du & Đồng Lộc</h2>
+        <p>Một ngày trọn vẹn giữa văn hoá và lịch sử: từ Truyện Kiều đến Ngã ba Đồng Lộc, hồ Kẻ Gỗ, khép lại bằng tiệc tối thân mật cùng gia đình anh Thịnh.</p>
+      </div>
+      <div class="timeline reveal">
+        <div class="t-row">
+          <div class="t-time">07:00–08:00</div><div class="t-dot-col"><div class="t-dot"></div></div>
+          <div class="t-body"><b>Mường Thanh Grand Cửa Lò</b><p>Ăn sáng, trả phòng và khởi hành đi Hà Tĩnh.</p></div>
+        </div>
+        <div class="t-row">
+          <div class="t-time">08:45–10:15</div><div class="t-dot-col"><div class="t-dot"></div></div>
+          <div class="t-body"><b>Khu lưu niệm Nguyễn Du</b><p>Dâng hương tại khu mộ Đại thi hào Nguyễn Du, tham quan nhà thờ dòng họ Nguyễn Tiên Điền và khu trưng bày về cuộc đời, sự nghiệp tác giả Truyện Kiều.</p></div>
+        </div>
+        <div class="t-row">
+          <div class="t-time">10:15–11:00</div><div class="t-dot-col"><div class="t-dot"></div></div>
+          <div class="t-body"><b>Di chuyển</b><p>Khởi hành đến Ngã ba Đồng Lộc.</p></div>
+        </div>
+        <div class="t-row">
+          <div class="t-time">11:00–12:00</div><div class="t-dot-col"><div class="t-dot"></div></div>
+          <div class="t-body"><b>Khu di tích Ngã ba Đồng Lộc</b><p>Dâng hương tưởng niệm 10 nữ Thanh niên xung phong anh hùng, tham quan khu di tích và bảo tàng.</p></div>
+        </div>
+        <div class="t-row">
+          <div class="t-time">12:15–13:15</div><div class="t-dot-col"><div class="t-dot"></div></div>
+          <div class="t-body"><b>TP. Hà Tĩnh</b><p>Ăn trưa.</p></div>
+        </div>
+        <div class="t-row">
+          <div class="t-time">13:45–15:30</div><div class="t-dot-col"><div class="t-dot"></div></div>
+          <div class="t-body"><b>Đền thờ Tổng Bí thư Lê Duẩn</b><p>Tham quan khu tưởng niệm, tìm hiểu về cuộc đời Tổng Bí thư Lê Duẩn và ngắm cảnh hồ Kẻ Gỗ.</p></div>
+        </div>
+        <div class="t-row">
+          <div class="t-time">16:00–18:00</div><div class="t-dot-col"><div class="t-dot"></div></div>
+          <div class="t-body"><b>Khách sạn gần nhà Thịnh</b><p>Nhận phòng, nghỉ ngơi, tắm rửa và chuẩn bị cho buổi tiệc tối.</p></div>
+        </div>
+        <div class="t-row">
+          <div class="t-time">18:30–21:30</div><div class="t-dot-col"><div class="t-dot"></div></div>
+          <div class="t-body"><b>Nhà Thịnh – Hà Tĩnh</b><p>Tham dự tiệc tối thân mật cùng gia đình anh Thịnh, giao lưu và thưởng thức ẩm thực địa phương.</p></div>
+        </div>
+        <div class="t-row">
+          <div class="t-time">21:30</div><div class="t-dot-col"><div class="t-dot"></div></div>
+          <div class="t-body"><b>Khách sạn gần nhà Thịnh</b><p>Nghỉ đêm tại khách sạn.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3 — DAY 3 -->
+    <section class="slide day-slide" id="s3">
+      <div class="orb orb-a" style="width:30vw;height:30vw;background:var(--blue);top:10%;right:-8%;"></div>
+      <span class="day-badge">03</span>
+      <div class="slide-head reveal">
+        <div class="tag">Ngày 3 · 19/9 · Thứ Bảy</div>
+        <h2>Quê Bác Kim Liên — Trở về Vinh</h2>
+        <p>Khép lại hành trình tại quê hương Chủ tịch Hồ Chí Minh trước khi ra sân bay Vinh cho chuyến bay 16:20.</p>
+      </div>
+      <div class="timeline reveal">
+        <div class="t-row">
+          <div class="t-time">07:00–08:00</div><div class="t-dot-col"><div class="t-dot"></div></div>
+          <div class="t-body"><b>Khách sạn gần nhà Thịnh</b><p>Ăn sáng, trả phòng.</p></div>
+        </div>
+        <div class="t-row">
+          <div class="t-time">08:00–09:30</div><div class="t-dot-col"><div class="t-dot"></div></div>
+          <div class="t-body"><b>Di chuyển</b><p>Khởi hành đến Nam Đàn (Nghệ An).</p></div>
+        </div>
+        <div class="t-row">
+          <div class="t-time">09:30–11:00</div><div class="t-dot-col"><div class="t-dot"></div></div>
+          <div class="t-body"><b>Khu di tích Kim Liên</b><p>Tham quan Làng Sen (quê nội) và Làng Hoàng Trù (quê ngoại) — quê hương Chủ tịch Hồ Chí Minh, tìm hiểu về tuổi thơ và cuộc đời của Người.</p></div>
+        </div>
+        <div class="t-row">
+          <div class="t-time">11:15–12:15</div><div class="t-dot-col"><div class="t-dot"></div></div>
+          <div class="t-body"><b>Nam Đàn / TP. Vinh</b><p>Ăn trưa với đặc sản xứ Nghệ.</p></div>
+        </div>
+        <div class="t-row">
+          <div class="t-time">12:30–13:30</div><div class="t-dot-col"><div class="t-dot"></div></div>
+          <div class="t-body"><b>Khách sạn tại TP. Vinh</b><p>Nghỉ ngơi, tắm rửa, thay trang phục và lấy hành lý trước chuyến bay.</p></div>
+        </div>
+        <div class="t-row">
+          <div class="t-time">13:30–14:00</div><div class="t-dot-col"><div class="t-dot"></div></div>
+          <div class="t-body"><b>Di chuyển</b><p>Khởi hành ra sân bay Vinh.</p></div>
+        </div>
+        <div class="t-row">
+          <div class="t-time">15:00</div><div class="t-dot-col"><div class="t-dot"></div></div>
+          <div class="t-body"><b>Sân bay Vinh</b><p>Có mặt tại sân bay, làm thủ tục và chuẩn bị lên chuyến bay lúc 16:20.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4 — SUMMARY -->
+    <section class="slide" id="s4">
+      <div class="orb orb-a" style="width:32vw;height:32vw;background:var(--green);top:-8%;left:5%;"></div>
+      <div class="orb orb-b" style="width:24vw;height:24vw;background:var(--blue);bottom:0;right:0;opacity:0.2;"></div>
+      <div class="slide-head reveal">
+        <div class="tag">Tổng kết</div>
+        <h2>Toàn cảnh 3 ngày hành trình</h2>
+        <p>Tóm tắt điểm nhấn từng ngày và thông tin hậu cần chính cho chuyến đi.</p>
+      </div>
+
+      <div class="sum-grid reveal">
+        <div class="sum-card">
+          <div class="d">Ngày 1 · 17/9</div>
+          <h4>Cửa Lò</h4>
+          <ul>
+            <li>Hạ cánh sân bay Vinh 10:00</li>
+            <li>Tắm biển, ngắm hoàng hôn</li>
+            <li>Tiệc giao lưu Nhà Đức, nghỉ đêm Mường Thanh Grand</li>
+          </ul>
+        </div>
+        <div class="sum-card">
+          <div class="d">Ngày 2 · 18/9</div>
+          <h4>Nghi Xuân — Đồng Lộc — Hồ Kẻ Gỗ</h4>
+          <ul>
+            <li>Khu lưu niệm Nguyễn Du</li>
+            <li>Ngã ba Đồng Lộc — tưởng niệm 10 nữ anh hùng</li>
+            <li>Đền thờ Lê Duẩn, hồ Kẻ Gỗ; tiệc tối Nhà Thịnh</li>
+          </ul>
+        </div>
+        <div class="sum-card">
+          <div class="d">Ngày 3 · 19/9</div>
+          <h4>Kim Liên — Trở về Vinh</h4>
+          <ul>
+            <li>Làng Sen & Làng Hoàng Trù</li>
+            <li>Ăn trưa đặc sản xứ Nghệ</li>
+            <li>Ra sân bay Vinh, bay lúc 16:20</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="logistics reveal">
+        <div class="logi-item"><div class="k">Khách sạn Ngày 1</div><div class="v">Mường Thanh Grand Cửa Lò</div></div>
+        <div class="logi-item"><div class="k">Khách sạn Ngày 2</div><div class="v">Gần nhà Thịnh, TP. Hà Tĩnh</div></div>
+        <div class="logi-item"><div class="k">Chuyến bay về</div><div class="v">16:20 · 19/9 · Sân bay Vinh</div></div>
+      </div>
+      <div class="logistics reveal" style="margin-top:14px;">
+        <div class="logi-item"><div class="k">Tiệc giao lưu Ngày 1</div><div class="v">Nhà Đức — Cửa Lò, 18:30–21:00</div></div>
+        <div class="logi-item"><div class="k">Tiệc giao lưu Ngày 2</div><div class="v">Nhà Thịnh — Hà Tĩnh, 18:30–21:30</div></div>
+      </div>
+    </section>
+
+  </div>
+
+<script>
+  const buttons = document.querySelectorAll('.nav-list button');
+  const slides = document.querySelectorAll('section.slide');
+  const deck = document.getElementById('deck');
+
+  buttons.forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      document.getElementById(btn.dataset.target).scrollIntoView({behavior:'smooth'});
+    });
+  });
+
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in-view'); } });
+  }, { threshold:0.3, root: deck });
+  revealEls.forEach(el=> io.observe(el));
+
+  const navMap = {};
+  buttons.forEach(b=> navMap[b.dataset.target]=b);
+  const spy = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        buttons.forEach(b=>b.classList.remove('active'));
+        navMap[e.target.id].classList.add('active');
+      }
+    });
+  }, { root: deck, threshold:0.55 });
+  slides.forEach(s=> spy.observe(s));
+</script>
+
+</body>
+</html>
